@@ -28,4 +28,3 @@ performance benefits.
 • StringBuffer is implemented by using synchronized keyword on all methods.
 
 StringBuilder is not thread safe. So, it performs better in situations where thread safety is not required.
-
