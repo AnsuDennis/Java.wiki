@@ -209,3 +209,32 @@ Animal();// Compiler error
 }
 } 
 
+If a super class constructor is not explicitly called from a sub class constructor, super class (no argument)
+constructor is automatically invoked (as first line) from a sub class constructor.
+Consider the example below:
+class Animal {
+public Animal() {
+System.out.println("Animal Constructor");
+}
+}
+class Dog extends Animal {
+public Dog() {
+System.out.println("Dog Constructor");
+}
+}
+class Labrador extends Dog {
+public Labrador() {
+System.out.println("Labrador Constructor");
+}
+}
+public class ConstructorExamples {
+public static void main(String[] args) {
+Labrador labrador = new Labrador();
+}
+}
+Program Output
+Animal Constructor
+Dog Constructor
+Labrador Constructor
+this is because compiler by default call super()
+
