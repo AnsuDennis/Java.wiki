@@ -20,7 +20,7 @@ JRE is a software bundle which provides Java class libraries with necessary comp
 
 Here are the important components of JRE:
 
-* Class loaders: The class loader loads various classes that are necessary for running a Java program. JVM uses three class loaders called the bootstrap class loader, extensions class loader, and system class loader.
+* Class loaders: The class loader loads various classes that are necessary for running a Java program. JVM uses three class loaders called the bootstrap class loader(loads java core classes), extensions class loader(loads classes from extension directory jre/ext/lib), and system class loader(loads classes from CLASSPATH).System class loader loads files first followed by extensions class loader and finally bootstrap class loader. If class is not found in any of these class loaders ClassNotFound exception will be thrown.  
 * Byte code verifier: Byte code verifier verifies the bytecode so that the code doesn't disturb the interpreter.
 * Interpreter: Once the classes get loaded, and the code is verified, the interpreter reads the code line by line.
 * Run-time: Run-time is a system used mainly in programming to describe time period during which a particular program is running.
