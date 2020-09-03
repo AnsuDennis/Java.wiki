@@ -144,3 +144,6 @@ animal.bark();//Subclass bark
 }
 }
 
+These classes are good for interview but not used in real world 
+
+
