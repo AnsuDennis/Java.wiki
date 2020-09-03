@@ -37,6 +37,8 @@ pointed to by reference variable animal2).
 Even though dog has a method run, it cannot be invoked using super class reference variable.
 //animal2.run();//COMPILE ERROR
 
+**instanceof operator **
+
 instanceof operator checks if an object is of a particular type. Let us consider the following class and
 interface declarations:
 class SuperClass {
@@ -62,6 +64,7 @@ System.out.println(subClass instanceof SuperClass);//true
 System.out.println(subClassObj instanceof SuperClass);//true
 System.out.println(subClass2
 instanceof SuperClassImplementingInteface);//true
+
 instanceof can be used with interfaces as well. Since Super Class implements the interface, below code
 prints true.
 System.out.println(subClass2
@@ -71,3 +74,73 @@ If the type compared is unrelated to the object, a compilation error occurs.
 // instanceof SomeOtherClass);//Compiler Error
 Object referred by subClassObj(SubClass)- NOT of type SomeOtherClass
 System.out.println(subClassObj instanceof SomeOtherClass);//false
+
+**Coupling**
+
+Coupling is a measure of how much a class is dependent on other classes. There should minimal
+dependencies between classes. So, we should always aim for low coupling between classes.
+
+**Cohesion**
+
+Cohesion is a measure of how related the responsibilities of a class are. A class must be highly cohesive
+i.e. its responsibilities (methods) should be highly related to one another.
+
+**Encapsulation**
+
+Encapsulation is “hiding the implementation of a Class behind a well defined interface”. Encapsulation
+helps us to change implementation of a class without breaking other code.
+
+**Inner Class **
+
+Inner Classes are classes which are declared inside other classes. Consider the following example:
+class OuterClass {
+public class InnerClass {
+}
+public static class StaticNestedClass {
+}
+}
+
+A class declared directly inside another class and declared as static. In the example above, class name
+StaticNestedClass is a static inner class. An inner class can be declared directly inside a method. In the example below, class name
+MethodLocalInnerClass is a method inner class.
+class OuterClass {
+public void exampleMethod() {
+class MethodLocalInnerClass {
+};
+}
+}
+
+Anonymous Class does not have a name. Below examples shows various ways to create Anonymous
+classes.
+class Animal {
+void bark() {
+System.out .println("Animal Bark");
+}
+};
+public class AnonymousClass {
+private static String[] reverseSort(String[] array) {
+Comparator<String> reverseComparator = new Comparator<String>() {
+/* Anonymous Class */
+@Override
+public int compare(String string1,
+String string2) {
+return string2.compareTo(string1);
+}
+};
+Arrays.sort(array, reverseComparator);
+return array;
+}
+public static void main(String[] args) {
+String[] array = { "Apple", "Cat", "Boy" };
+System.out .println(Arrays
+.toString(reverseSort(array)));//[Cat, Boy, Apple]
+/* Second Anonymous Class - SubClass of Animal*/
+Animal animal = new Animal() {
+void bark() {
+System.out .println("Subclass bark");
+}
+};
+animal.bark();//Subclass bark
+}
+}
+
